@@ -585,7 +585,7 @@ function initScene(THREE) {
         camera.fov = isMobile ? 36 : 30;
 
         const camY = isMobile ? 1.35 : 1.75;
-        const camZ = isMobile ? 3.5 : 5.4;
+        const camZ = isMobile ? 3.1 : 5.4;
         const lookY = isMobile ? 0.42 : 0.72;
         const dist = Math.hypot(camY - lookY, camZ);
         const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;

@@ -1,24 +1,29 @@
 /* Gallery page. Shared tokens, nav and footer live in styles.css. */
 
 .gallery-main {
-  padding-top: 7rem;
+  padding: 8.5rem 0 5rem;
 }
 
+/* Same width and header treatment as the home sections and content pages */
 .gallery-container {
-  max-width: 1400px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
 .gallery-main .section-title {
-  margin-bottom: 0.75rem;
+  text-align: left;
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
 }
 
 .gallery-hint {
-  text-align: center;
-  color: var(--text-light);
-  font-size: 0.95rem;
-  margin-bottom: 3rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .gallery-section {
@@ -26,18 +31,21 @@
 }
 
 .gallery-section h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-  font-size: clamp(1.6rem, 4vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
 }
 
-.gallery-section h2::after {
+.gallery-section h2::before {
   content: '';
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--primary);
-  margin: 1rem auto 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 /* Two equal columns by default; .split is a 2:1 layout. */
@@ -223,20 +231,29 @@ html:has(.lightbox[open]) {
   overflow: hidden;
 }
 
-/* ---------- Phones / small tablets ---------- */
+/* ---------- Tablets: keep two columns, tighter gaps ---------- */
 @media (max-width: 768px) {
   .gallery-main {
-    padding-top: 6rem; /* slim navbar with a menu button on phones */
+    padding: 7rem 0 4rem; /* slim navbar with a menu button */
   }
 
   .gallery-container {
-    margin-top: 1rem;
+    padding: 0 1rem;
   }
 
   .gallery-section {
     margin-bottom: 3rem;
   }
 
+  .gallery-grid,
+  .gallery-grid.split,
+  .gallery-stack {
+    gap: 0.85rem;
+  }
+}
+
+/* ---------- Phones: one column ---------- */
+@media (max-width: 560px) {
   .gallery-grid,
   .gallery-grid.split {
     grid-template-columns: 1fr;

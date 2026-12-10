@@ -62,6 +62,16 @@ body {
   overflow-x: hidden;
   background-color: var(--background);
   -webkit-font-smoothing: antialiased;
+  /* footer sits at the bottom of short pages */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 /* Blueprint grid with a soft glow at the top. A fixed layer instead of
@@ -104,6 +114,11 @@ h1, h2, h3 {
   line-height: 1.15;
   color: var(--heading);
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p, li, dd {
+  text-wrap: pretty;
 }
 
 .mono {
@@ -401,7 +416,17 @@ body > footer {
   max-width: 900px;
   margin: 0 auto;
   padding: 8.5rem 2rem 5rem;
-  min-height: 70vh;
+}
+
+/* Wide variant (Work): aligns with the nav and home sections; prose keeps a reading measure */
+.page-wide {
+  max-width: 1164px;
+}
+
+.page-wide .item-list,
+.page-wide .skill-groups,
+.page-wide .page-section > p {
+  max-width: 860px;
 }
 
 .page-header {
@@ -481,6 +506,64 @@ body > footer {
   gap: 1.25rem;
 }
 
+/* Featured grid: a full-width lead card, then three equal cards */
+.card-grid.featured-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card-lead {
+  grid-column: 1 / -1;
+  padding: 1.75rem;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.card-lead h3 {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+}
+
+.card-lead > p:not(.card-meta) {
+  max-width: 72ch;
+}
+
+/* Key results as scannable figures (lead card, home STRIDE card) */
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.25rem;
+  list-style: none;
+}
+
+.result-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: rgba(7, 11, 20, 0.5);
+}
+
+.result-stats b {
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  white-space: nowrap;
+  line-height: 1.1;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-stats span {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-light);
+}
+
+.card-note {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
 .card {
   position: relative;
   background: linear-gradient(180deg, rgba(19, 28, 48, 0.9), rgba(13, 20, 36, 0.9));
@@ -558,12 +641,28 @@ body > footer {
 
 .skill-groups {
   display: grid;
-  gap: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.skill-groups > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.35rem 1.5rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .skill-groups dt {
   font-family: var(--display);
   font-weight: 700;
+}
+
+.skill-groups .skill-core dt {
+  color: var(--accent);
+}
+
+.skill-groups .skill-core dd {
+  color: var(--heading);
 }
 
 .facts {
@@ -579,7 +678,7 @@ body > footer {
 
 .facts dt {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
@@ -613,11 +712,33 @@ body > footer {
 }
 
 .empty-state {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
   color: var(--text-light);
-  font-style: italic;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--card-radius);
+  background: rgba(13, 20, 36, 0.45);
+}
+
+.empty-state::before {
+  content: '';
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 auto 1rem;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--accent);
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .card-grid.featured-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   .navbar {
     top: 0.6rem;
@@ -686,6 +807,38 @@ body > footer {
 
   .page {
     padding: 7rem 1rem 4rem;
+  }
+
+  .skill-groups > div {
+    grid-template-columns: 1fr;
+  }
+
+  .card-lead {
+    padding: 1.35rem;
+  }
+
+  /* buttons share rows evenly instead of leaving one stranded */
+  .page .hero-buttons > a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* compact figure rows on phones: value left, label right */
+  .result-stats {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .result-stats li {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .result-stats span {
+    text-align: right;
   }
 
   #backToTopBtn {
