@@ -6,11 +6,13 @@ Guidance for Claude Code when working in this repository. Sections marked **TODO
 
 - **Name:** Avnish Deshmukh
 - **Tagline (live on the site):** "Final year at MIT-WPU, Pune. I debug robots by day and think on the trail."
-- **Headline (live):** Robotics engineer: electronics, embedded systems & autonomy.
+- **Headline (live, from the 2026-12 resume):** Robotics software & embedded engineer: state estimation, LiDAR-IMU fusion, ROS 2, STM32.
 - **Education:** Integrated B.Tech in Electronics & Communication Engineering (AI & ML), MIT World Peace University (MIT-WPU), Pune. Diploma + B.Tech integrated programme, started 2022. Final year, graduating 2027.
 - **Team:** MIT WPU-Tech Team (ABU/DD Robocon). Joined 2022 in Electronics, Electronics + Control from 2023. Vice-Captain in 2026 (15-member team). Technical mentor to ~20 recruits across electronics, mechanical and software, 2023 to present.
-- **Competitions (DD Robocon, All India rank, per the resume, confirmed by owner 2026-11-11):** 2022: 3, 2023: 2, 2024: 3, 2025: participated (rank TODO), 2026: 2. That is four top-3 finishes across five seasons.
-- **Experience:** Research Intern, Quadruped Robotics, DRDO, 2026 to 10 Feb 2027. Only the approved one-liner is public; see section 12.
+- **Competitions (DD Robocon, All India rank, per the resume, confirmed by owner 2026-11-11):** 2022: 3, 2023: 2, 2024: 3, 2025: participated (rank TODO; "the only robot in India that could jump and dunk", per the 2026-12 resume), 2026: 2. That is four top-3 finishes across five seasons.
+- **Experience:** Intern, Quadruped Robot State Estimation, DRDO, Aug 2026 to Feb 2027. Only the approved wording is public; see sections 9 and 12.
+- **Open source:** STRIDE, LiDAR odometry for legged robots: https://github.com/Avnish2105/stride-lo (local clone `~/Documents/stride`). Quote benchmark numbers from its `docs/benchmarks.md`, which is newer than the resume.
+- **CGPA:** 7.36/10 (on the Work page and resume).
 - **Skills / tools (grouped, see section 9)**
 - **Target roles:** robotics and autonomy, defence, micro robotics, swarm robotics.
 - **Interests:** electronics, robotics, coding, trekking, philosophy and ideas. Proud of being multi-talented: has worked across all three robotics fields (mechanical, software, electronics) plus side interests in philosophy and trekking.
@@ -19,10 +21,10 @@ Guidance for Claude Code when working in this repository. Sections marked **TODO
   - LinkedIn: https://www.linkedin.com/in/avnish-deshmukh
   - Email (owner approved for the site): avnishd2105@gmail.com
   - Instagram: dropped from the site.
-- **Current focus:** final-year capstone (autonomous college guide AGV) and the DRDO internship (no details public).
-- **Location / availability:** Pune, India. Live on the site: "Available full-time from mid-2027" (hero chip and Work page).
+- **Current focus:** DRDO internship (GPS-denied state estimation), STRIDE, and the final-year capstone (Autonomous Campus Guide Robot).
+- **Location / availability:** Pune, India, open to relocate. Live on the site (owner, 2026-12-11): "Available: internship from Feb 2027" (hero chip and Work page).
 - **Short bio (live on the home page):**
-  > Final-year B.Tech ECE (AI & ML) student at MIT-WPU, Pune, and Vice-Captain of the MIT WPU-Tech Robocon team. I design the electronics, write the firmware and ROS 2 software, and build the mechanisms for competition robots, with four All India top-3 finishes across five seasons. I'm looking for robotics and autonomy roles, especially in defence, micro and swarm robotics, and I like thinking about ideas as much as building machines.
+  > Final-year B.Tech ECE (AI & ML) student at MIT-WPU, Pune, graduating 2027. At DRDO I work on GPS-denied state estimation for a four-legged robot, and I built STRIDE, an open-source LiDAR odometry front end for legged robots. Before that I spent five seasons on the MIT WPU-Tech Robocon team, owning the electronics and embedded subsystem and finishing as Vice-Captain, with four All India top-3 finishes. I'm looking for robotics and autonomy roles, especially in defence, micro and swarm robotics, and I like thinking about ideas as much as building machines.
 
 ## 2. Site goals
 
@@ -152,13 +154,19 @@ Don't commit or push unless asked.
 
 ### Projects
 
-**Featured (top 3)**
+**Featured (in this order on Home and Work): STRIDE, DRDO, AGV, DD Robocon.** STRIDE has no case-study page (owner, 2026-12-11); its cards link to the GitHub repo.
 
-### Autonomous College Guide AGV (final-year capstone)
-- One-line summary: an autonomous guided vehicle that guides a user through the MIT-WPU campus on its own.
-- Role / my contribution: TODO
-- Tech used: TODO
-- Year / status: 2026–27, in development
+### STRIDE: open-source LiDAR odometry for legged robots
+- One-line summary: tracks a walking robot's motion from a Livox Mid-360 and flags its own bad estimates; outputs IMU-free relative-pose factors with calibrated covariance for the robot's own estimator.
+- Tech used: C++17, Python, ROS 2 Jazzy, GTSAM. Continuous-time deskew, coarse-to-fine GICP, degeneracy handling, NEES-checked covariance.
+- Results (repo `docs/benchmarks.md`, 2026-12-10): 31 ETH GrandTour ANYmal D missions vs FAST-LIO2: 0 divergences vs 4, 0.1 s error 5.8 vs 11.3 mm, 0 false accepts, whole-run ATE 1.06x FAST-LIO2's. Not yet run live on a robot.
+- Links: https://github.com/Avnish2105/stride-lo
+
+### Autonomous Campus Guide Robot (AGV) (final-year capstone)
+- One-line summary: navigates the MIT-WPU campus fully autonomously; complete robot built for INR 60,000 including raw material.
+- Role / my contribution: electronics & control lead
+- Tech used: EKF fusing u-blox M9N GPS with dead reckoning, TF-Luna single-point LiDAR for lane correction, ToF imagers for obstacle avoidance, STM32F446RE main controller, MCUs over CAN.
+- Year / status: 2026–27
 - Links: TODO
 - Images / media: TODO
 - What I learned / outcome: TODO
@@ -171,8 +179,8 @@ Don't commit or push unless asked.
 - Links / media: TODO
 
 ### DRDO internship
-- Public title: "Research Intern, Quadruped Robotics", 2026 to 10 February 2027.
-- Approved public one-liner (owner, 2026-11-11): "State estimation for a legged robot operating in GPS-denied settings." Nothing more: no sensors, hardware, simulators, controllers, methods or results.
+- Public title: "Intern, Quadruped Robot State Estimation", Aug 2026 to Feb 2027.
+- Approved public wording (owner, 2026-12-11, matches the 2026-12 resume): GPS-denied state estimation for a quadruped robot; built STRIDE as the project's LiDAR odometry front end; also integrated NVIDIA cuVSLAM (camera SLAM); "details confidential". Nothing more: no other sensors, hardware, methods or results.
 
 **Other projects (from resume)**
 - ESP32 & STM32 breakout/shield boards (custom PCBs + firmware)
@@ -211,7 +219,7 @@ Per-project template for case-study pages:
 
 ### Experience / roles
 - MIT WPU-Tech Team: Electronics (2022), Electronics + Control (2023 onward), Vice-Captain (2026), technical mentor to ~20 recruits (2023 to present).
-- DRDO intern, ends 10 Feb 2027 (details private).
+- DRDO intern, Aug 2026 to Feb 2027 (public wording in section 9).
 - Consistent IT Solutions: not shown on the site.
 
 ### Writing
@@ -256,7 +264,7 @@ Public PDF: `site/assets/docs/avnish-deshmukh-resume.pdf`, linked from the nav (
 - Only edit under `site/` for website changes; keep tooling changes in `scripts/` and `.vscode/`.
 - Keep the site static and dependency-free.
 - Don't invent facts about the owner (projects, dates, employers, awards). If content is missing, leave a TODO or ask.
-- DRDO: publish only the title, dates and approved one-liner (section 9). Never add sensors, hardware, methods or results, on the site or in the public resume, even though the private resume lists them.
+- DRDO: publish only the title, dates and approved wording (section 9). Never add anything beyond it, on the site or in the public resume.
 - Never publish the owner's phone number. The resume PDF contains one, so publish a version without it.
 - Politics is not a page. Writing posts stay calm and respectful in tone.
 - Never delete or rename `google73981eb1df2e57f0.html`, `robots.txt` or `sitemap.xml` without asking, as they affect search indexing.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Source for the PUBLIC resume: site/assets/docs/avnish-deshmukh-resume.pdf
-  Rules (CLAUDE.md section 12): no phone number; DRDO limited to the approved one-liner.
+  Rules (CLAUDE.md section 12): no phone number; DRDO limited to the approved wording (section 9).
   Rebuild:
     google-chrome --headless --disable-gpu --no-pdf-header-footer \
       --print-to-pdf=site/assets/docs/avnish-deshmukh-resume.pdf scripts/resume/public-resume.html
@@ -12,21 +12,22 @@
 <title>Avnish Deshmukh – Resume</title>
 <meta name="author" content="Avnish Deshmukh">
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
+  @page { size: A4; margin: 10mm 13mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 10pt/1.4 "Helvetica Neue", Arial, "Liberation Sans", sans-serif; color: #1a1a1a; }
+  body { font: 9.4pt/1.32 "Helvetica Neue", Arial, "Liberation Sans", sans-serif; color: #1a1a1a; }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; margin-bottom: 8pt; }
   h1 { font-size: 19pt; letter-spacing: 0.06em; font-weight: 700; }
+  .role { font-size: 10pt; font-weight: 700; margin-top: 2pt; }
   .contact { font-size: 8.8pt; color: #333; margin-top: 2pt; }
   .contact span + span::before { content: " | "; color: #888; }
   h2 { font-size: 10pt; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a;
-       padding-bottom: 1pt; margin: 10pt 0 4pt; break-after: avoid; }
+       padding-bottom: 1pt; margin: 7pt 0 3pt; break-after: avoid; }
   h3 { font-size: 9.6pt; font-weight: 700; margin-top: 3pt; }
   h3 .meta { font-weight: 400; color: #333; }
   h4 { font-size: 9.8pt; font-weight: 700; font-style: italic; margin-top: 4pt; break-after: avoid; }
   ul { padding-left: 13pt; }
-  li { margin: 1.5pt 0; break-inside: avoid; }
+  li { margin: 1pt 0; break-inside: avoid; }
   p { margin: 1pt 0; }
   .skills p b { display: inline-block; min-width: 0; }
 </style>
@@ -34,85 +35,52 @@
 <body>
 <header>
   <h1>AVNISH DESHMUKH</h1>
+  <p class="role">Robotics Software &amp; Embedded Engineer | State Estimation, LiDAR-IMU Fusion, ROS 2, STM32</p>
   <p class="contact">
-    <span><a href="mailto:avnishd2105@gmail.com">avnishd2105@gmail.com</a></span><span>Pune, India</span><span><a href="https://avnish2105.github.io">avnish2105.github.io</a></span><span><a href="https://www.linkedin.com/in/avnish-deshmukh">linkedin.com/in/avnish-deshmukh</a></span><span><a href="https://github.com/avnish2105">github.com/avnish2105</a></span>
+    <span>Pune, India (open to relocate)</span><span><a href="mailto:avnishd2105@gmail.com">avnishd2105@gmail.com</a></span><span><a href="https://www.linkedin.com/in/avnish-deshmukh">linkedin.com/in/avnish-deshmukh</a></span><span><a href="https://github.com/Avnish2105">github.com/Avnish2105</a></span><span><a href="https://avnish2105.github.io">avnish2105.github.io</a></span>
   </p>
+  <p class="contact"><b>Available:</b> internship from Feb 2027</p>
 </header>
 
-<h2>Professional Summary</h2>
-<p>Robotics engineer (final-year B.Tech, ECE – AI &amp; ML) with 5 years on the MIT WPU-Tech DD Robocon team across electronics, embedded systems and mechanical design, now working on state estimation for legged robots as a DRDO intern. Designed and debugged custom PCBs and embedded control systems for competition robots; 2+ years of ROS 2 for system integration; 1 year designing lightweight mechanisms in SolidWorks and manufacturing them via 3D printing, laser cutting, milling and turning. Comfortable owning a subsystem end-to-end, from schematic to firmware to mechanical fit.</p>
-
-<h2>Professional Experience</h2>
-<h3>Research Intern – Quadruped Robotics | DRDO <span class="meta">| 2026 – Feb 2027</span></h3>
-<ul>
-  <li>State estimation for a legged robot operating in GPS-denied settings.</li>
-</ul>
-
-<h2>Achievements &amp; Competitions</h2>
-<h3>ABU Robocon / DD Robocon – National Competition</h3>
-<ul>
-  <li>All India Rank 2 – DD Robocon 2026 | All India Rank 3 – DD Robocon 2024</li>
-  <li>All India Rank 2 – DD Robocon 2023 | All India Rank 3 – DD Robocon 2022</li>
-</ul>
-
-<h2>Technical Experience – MIT WPU-Tech Team (DD Robocon)</h2>
-<h4>Embedded Systems &amp; Electronics | 2022 – Present</h4>
-<ul>
-  <li>Owned electrical and embedded subsystem design across 5 competition cycles (2022–2026), from schematic through firmware to on-robot integration.</li>
-  <li>Designed and fabricated 10+ custom PCBs for motor control, sensor interfacing and pneumatic actuation, removing third-party module dependencies and field failure points.</li>
-  <li>Programmed and debugged STM32-based control systems handling ~10 actuators and ~15 sensors.</li>
-</ul>
-<h4>Programming &amp; Robotics Software | 2024 – Present</h4>
-<ul>
-  <li>Developed embedded software for microcontrollers, including custom libraries and integration of sensors, actuators and communication interfaces.</li>
-  <li>Used ROS 2 since 2024 for robotic software development, hardware integration and navigation.</li>
-</ul>
-<h4>Mechanical Design &amp; Manufacturing | 2026</h4>
-<ul>
-  <li>Designed robotic mechanisms in SolidWorks and took them from CAD to fabricated, assembled parts using 3D printing, laser cutting, milling, turning and other machining processes.</li>
-</ul>
-
-<h2>Leadership</h2>
-<ul>
-  <li><b>Vice-Captain, MIT WPU-Tech Team</b> | 2026 – Led a 15-member ABU/DD Robocon team.</li>
-  <li><b>Technical Mentor, Electronics &amp; Cross-Department Recruits</b> | 2023 – Present – Mentored ~20 recruits.</li>
-</ul>
+<p>Final-year B.Tech ECE (AI &amp; ML) student at MIT-WPU Pune, graduating 2027. DRDO intern working on GPS-free position tracking for a four-legged robot. 5 seasons building national competition robots: <b>DD Robocon All India Rank 2 (2023, 2026)</b>, Vice-Captain in 2026.</p>
 
 <h2>Education</h2>
-<h3>MIT World Peace University (MIT-WPU), Pune <span class="meta">| Expected 2027</span></h3>
-<p>Integrated B.Tech in Electronics &amp; Communication Engineering (AI &amp; ML) – CGPA 7.36/10</p>
+<p><b>MIT World Peace University (MIT-WPU), Pune</b> | Integrated B.Tech, Electronics &amp; Communication Engineering (AI &amp; ML) | Current CGPA 7.36/10 | Graduating 2027</p>
 
-<h2>Technical Skills</h2>
-<div class="skills">
-  <p><b>PCB &amp; Electronics:</b> Altium Designer, Autodesk EAGLE, PCB design, embedded systems, electronics debugging</p>
-  <p><b>Programming &amp; Robotics:</b> C, C++, Python, ROS 2, ros2_control, Docker, Gazebo</p>
-  <p><b>Mechanical:</b> SolidWorks, mechanical design, manufacturing &amp; fabrication</p>
-  <p><b>Motor Control &amp; Hardware:</b> ODrive, VESC, motor drivers, STM32, ESP32</p>
-  <p><b>Sensors &amp; Navigation:</b> VectorNav IMUs, GPS, SICK distance sensors, Baumer proximity sensors, rotary encoders</p>
-</div>
+<h2>Experience</h2>
+<h3>Intern, Quadruped Robot State Estimation | DRDO <span class="meta">| Aug 2026 – Feb 2027</span></h3>
+<ul>
+  <li>Working on GPS-denied state estimation for a quadruped robot; built STRIDE (open source, below) as the project's LiDAR odometry front end; also integrated NVIDIA cuVSLAM (camera SLAM). Details confidential.</li>
+</ul>
+<h3>Electrical &amp; Embedded Subsystem Lead; Vice-Captain (2026) | MIT-WPU Tech Team, DD Robocon <span class="meta">| 2022 – 2026</span></h3>
+<ul>
+  <li><b>All India Rank 2 (2023, 2026) and Rank 3 (2022, 2024)</b>; in 2025, the only robot in India that could jump and dunk.</li>
+  <li>Owned the electrical and embedded subsystem for 5 national seasons, from schematic to firmware to on-robot integration; Vice-Captain of a 15-member team (2026), mentored ~20 recruits since 2023.</li>
+  <li>Designed 10+ custom PCBs in Altium Designer and Autodesk EAGLE: motor-control, sensor-interface, pneumatic and solenoid-driver boards, STM32/ESP32 shields.</li>
+  <li>Programmed STM32 control for ~10 actuators and ~15 sensors (VectorNav IMU, encoders, GPS, SICK, Baumer), BLDC drives via ODrive and VESC; every robot's MCUs networked over CAN, sensors on I2C/SPI; ROS 2 (2024–25): ODrive ros2_control hardware interface, teleop, Pure Pursuit path following.</li>
+  <li>Designed mechanisms in SolidWorks and built them by 3D printing, laser cutting, milling and turning: BLDC ring-throwing catapult, 25 kg lift on a sub-25 kg robot.</li>
+</ul>
 
 <h2>Projects</h2>
-<h4>Robotics Software</h4>
+<h3>STRIDE: open-source LiDAR odometry for legged robots <span class="meta">| C++, Python, ROS 2 Jazzy, GTSAM | <a href="https://github.com/Avnish2105/stride-lo">github.com/Avnish2105/stride-lo</a></span></h3>
 <ul>
-  <li><b>ODrive ROS 2 Hardware Interface</b> – ros2_control hardware interface for ODrive controllers, providing motor command and feedback integration.</li>
-  <li><b>DualShock 4 ROS 2 Interface</b> – maps DualShock 4 inputs to ROS 2 commands for robot teleoperation.</li>
-  <li><b>Pure Pursuit Navigation</b> – autonomous path following in ROS 2 using a Pure Pursuit controller.</li>
+  <li>Tracks a walking robot's motion from a Livox Mid-360 3D LiDAR and flags its own bad estimates: continuous-time deskew, coarse-to-fine GICP, degeneracy handling, NEES-checked covariance sent to a GTSAM factor graph.</li>
+  <li>On 31 real-robot recordings (ETH GrandTour, ANYmal D) vs FAST-LIO2, a widely used baseline: <b>0 divergences vs 4, about 2x lower short-term drift</b> (5.8 vs 11.3 mm over 0.1 s), 0 false accepts; whole-run error 1.06x FAST-LIO2's.</li>
+  <li>Also validated on a handheld Hesai XT32 dataset (Hilti 2022): lower 0.1 s and 1 s drift than FAST-LIO2 on both sequences.</li>
+  <li>Synthetic fault-injection suite in CI (0 false accepts), sanitizer builds, watchdogs, zero heap allocations per scan; median about 10 ms per scan on a laptop CPU (2 threads).</li>
 </ul>
-<h4>Embedded Systems &amp; Electronics</h4>
+<h3>Autonomous Campus Guide Robot (AGV) <span class="meta">| Final-year capstone | Electronics &amp; control lead</span></h3>
 <ul>
-  <li><b>ESP32 &amp; STM32 Breakout/Shield Boards</b> – custom PCBs and firmware for robot control and hardware interfacing.</li>
-  <li><b>Smart Pneumatic Solenoid Control Board</b> – custom PCB using protected high-side switch/driver ICs for reliable pneumatic actuation.</li>
-  <li><b>Robocon Robot Electronics Integration</b> – integrated controllers, sensors, motor drivers and communication interfaces across multiple competition robots.</li>
+  <li>Navigates the MIT-WPU campus fully autonomously; complete robot built for INR 60,000 including raw material.</li>
+  <li>EKF fusing u-blox M9N GPS with dead reckoning for localization, TF-Luna single-point LiDAR for lane correction, ToF imagers for obstacle avoidance, STM32F446RE main controller, MCUs linked over CAN.</li>
 </ul>
-<h4>Mechanical Design &amp; Robotic Mechanisms</h4>
-<ul>
-  <li><b>Staff Handling &amp; Lifting Robot (prototype)</b> – sub-25 kg mobile robot with automated staff pickup, assembly and 25 kg load lifting.</li>
-  <li><b>Basketball Throwing Mechanism</b> – prototyped and evaluated wheel-based and linear throwers; contributed to calculations, actuator selection, electronics and control.</li>
-  <li><b>Ring-Throwing Catapult</b> – BLDC-driven catapult (Nidec gearbox, ODrive); contributed to mechanical and electronics integration.</li>
-</ul>
-<h4>Final-Year Capstone</h4>
-<ul>
-  <li><b>Autonomous College Guide AGV</b> – developing an autonomous guided vehicle that works as a campus guide robot.</li>
-</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Programming:</b> C++ (C++17), C, Python, Linux, Git, CMake, Docker</p>
+  <p><b>Robotics:</b> ROS 2, ros2_control, GTSAM, Gazebo, OCS2 MPC (simulation), Isaac Lab reinforcement learning (PPO locomotion policy for ANYmal C, simulation)</p>
+  <p><b>Estimation &amp; navigation:</b> state estimation, factor graphs, Kalman filter (EKF), sensor fusion, LiDAR-IMU fusion, LiDAR odometry and local mapping (SLAM front end), visual SLAM, point clouds, leg odometry, PID, Pure Pursuit</p>
+  <p><b>Embedded &amp; hardware:</b> STM32, ESP32, TM4C, UART, I2C, SPI, CAN, PCB design, ODrive, VESC, SolidWorks</p>
+</div>
 </body>
 </html>

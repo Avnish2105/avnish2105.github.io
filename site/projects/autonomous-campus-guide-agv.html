@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#070b14">
-    <title>Autonomous College Guide AGV - Avnish Deshmukh</title>
-    <meta name="description" content="Avnish Deshmukh's final-year capstone: an autonomous guided vehicle that guides a user through the MIT-WPU campus.">
+    <title>Autonomous Campus Guide Robot (AGV) - Avnish Deshmukh</title>
+    <meta name="description" content="Avnish Deshmukh's final-year capstone: an autonomous campus guide robot for MIT-WPU, with EKF GPS and dead-reckoning fusion, LiDAR lane correction and ToF obstacle avoidance on an STM32.">
     <meta name="author" content="Avnish Deshmukh">
     <link rel="canonical" href="https://avnish2105.github.io/projects/autonomous-campus-guide-agv.html">
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://avnish2105.github.io/projects/autonomous-campus-guide-agv.html">
-    <meta property="og:title" content="Autonomous College Guide AGV - Avnish Deshmukh">
-    <meta property="og:description" content="Avnish Deshmukh's final-year capstone: an autonomous guided vehicle that guides a user through the MIT-WPU campus.">
+    <meta property="og:title" content="Autonomous Campus Guide Robot (AGV) - Avnish Deshmukh">
+    <meta property="og:description" content="Avnish Deshmukh's final-year capstone: an autonomous campus guide robot for MIT-WPU, with EKF GPS and dead-reckoning fusion, LiDAR lane correction and ToF obstacle avoidance on an STM32.">
     <meta property="og:image" content="https://avnish2105.github.io/assets/images/og-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -53,22 +53,29 @@
     </nav>
 
     <main class="page">
-        <p class="breadcrumb"><a href="../work.html">Work</a> / Autonomous College Guide AGV</p>
+        <p class="breadcrumb"><a href="../work.html">Work</a> / Autonomous Campus Guide Robot</p>
         <header class="page-header">
-            <h1>Autonomous College Guide AGV</h1>
-            <p class="page-lede">An autonomous guided vehicle that guides a user through the MIT-WPU campus on its own.</p>
+            <h1>Autonomous Campus Guide Robot (AGV)</h1>
+            <p class="page-lede">A robot that navigates the MIT-WPU campus fully autonomously, guiding a visitor on its own. The complete robot was built for INR 60,000, including raw material.</p>
         </header>
 
         <dl class="facts">
             <div><dt>Type</dt><dd>Final-year capstone</dd></div>
             <div><dt>Year</dt><dd>2026–27</dd></div>
-            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>My role</dt><dd>Electronics &amp; control lead</dd></div>
         </dl>
 
-        <!-- TODO (owner): role / contribution, tech used, links, images in assets/images/projects/, outcome -->
-        <section class="page-section">
-            <p>This project is still being built. Details on my role, the stack, photos and results will be added as it progresses.</p>
+        <section class="page-section" aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <ul class="item-list">
+                <li><strong>Localization</strong>: an EKF fusing a u-blox M9N GPS with dead reckoning</li>
+                <li><strong>Lane correction</strong>: a TF-Luna single-point LiDAR keeps the robot in its lane</li>
+                <li><strong>Obstacle avoidance</strong>: ToF imagers</li>
+                <li><strong>Control</strong>: an STM32F446RE main controller, with the microcontrollers linked over CAN</li>
+            </ul>
         </section>
+
+        <!-- TODO (owner): links, photos in assets/images/projects/, what I learned -->
     </main>
 
     <footer>
