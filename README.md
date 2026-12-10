@@ -10,10 +10,10 @@ Plain HTML/CSS/JS. There is no build step and nothing to install except Python 3
 python3 scripts/serve.py          # or: make serve
 ```
 
-Open http://localhost:8000. The page reloads automatically whenever you save a file in `site/`.
+Open http://localhost:8421. The page reloads automatically whenever you save a file in `site/`.
 
 - Different port: `python3 scripts/serve.py --port 9000`
-- Test on your phone on the same Wi-Fi: `python3 scripts/serve.py --host 0.0.0.0`, then open `http://<your-computer's-IP>:8000`
+- Test on your phone on the same Wi-Fi: `python3 scripts/serve.py --host 0.0.0.0`, then open `http://<your-computer's-IP>:8421`
 
 ### From VS Code
 

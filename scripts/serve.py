@@ -2,7 +2,7 @@
 """Local preview server for the site/ folder, with live reload.
 
 Usage:
-    python3 scripts/serve.py            # http://localhost:8000
+    python3 scripts/serve.py            # http://localhost:8421
     python3 scripts/serve.py --port 9000
 
 Serves site/ exactly as GitHub Pages will, but:
@@ -115,7 +115,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=8421)
     parser.add_argument("--host", default="127.0.0.1",
                         help="use 0.0.0.0 to open the preview from your phone on the same Wi-Fi")
     parser.add_argument("--open", action="store_true",

@@ -1,6 +1,6 @@
 .PHONY: serve check
 
-PORT ?= 8000
+PORT ?= 8421
 
 # Preview the site locally with live reload: http://localhost:$(PORT)
 serve:

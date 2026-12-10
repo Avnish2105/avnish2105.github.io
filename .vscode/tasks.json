@@ -6,7 +6,7 @@
   "tasks": [
     {
       "label": "Preview site",
-      "detail": "Serve site/ at http://localhost:8000 with live reload and open the browser",
+      "detail": "Serve site/ at http://localhost:8421 with live reload and open the browser",
       "type": "shell",
       "command": "python3 -u scripts/serve.py --open",
       "isBackground": true,

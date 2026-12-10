@@ -9,7 +9,7 @@
       "name": "Preview site",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:8000",
+      "url": "http://localhost:8421",
       "webRoot": "${workspaceFolder}/site",
       "preLaunchTask": "Start preview server"
     }

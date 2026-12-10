@@ -90,7 +90,7 @@ scripts/
 
 | Task | Command |
 |---|---|
-| Preview locally (live reload) | `python3 scripts/serve.py` → http://localhost:8000 (`--port N`, `--open`, `--host 0.0.0.0`) |
+| Preview locally (live reload) | `python3 scripts/serve.py` → http://localhost:8421 (`--port N`, `--open`, `--host 0.0.0.0`) |
 | Check for broken links | `python3 scripts/check_links.py site` |
 | New weekly post | `python3 scripts/new_post.py "Title" --slug my-slug --description "One line"` (`--date YYYY-MM-DD`, `--dry-run`) |
 | Same via make (optional, needs `make`) | `make serve`, `make check` |
