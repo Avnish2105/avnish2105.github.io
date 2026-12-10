@@ -253,7 +253,12 @@
                         <p class="card-meta">2026 · Open source · C++, ROS 2 Jazzy, GTSAM</p>
                         <h3><a href="https://github.com/Avnish2105/stride-lo" class="stretched">STRIDE: LiDAR odometry for legged robots</a></h3>
                         <p>Turns a Livox Mid-360 LiDAR into relative-pose measurements with a calibrated covariance and a health flag, so a robot's own estimator can fuse them without double counting the IMU. Built to never be confidently wrong: when a check fails, it drops the measurement or widens its uncertainty.</p>
-                        <p>On 31 real ANYmal D recordings (ETH GrandTour) against FAST-LIO2: 0 divergences vs 4, about half the short-term drift (5.8 vs 11.3 mm over 0.1 s), and 0 false accepts.</p>
+                        <p class="card-note">On 31 real ANYmal D recordings (ETH GrandTour), against FAST-LIO2:</p>
+                        <ul class="result-stats">
+                            <li><b>0 vs 4</b><span>divergences</span></li>
+                            <li><b>5.8 vs 11.3 mm</b><span>drift over 0.1 s</span></li>
+                            <li><b>0</b><span>false accepts</span></li>
+                        </ul>
                         <span class="work-more" aria-hidden="true">View on GitHub <span class="arrow">→</span></span>
                         <svg class="work-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">
                             <path class="wa-path" d="M10 100 C 50 100, 60 30, 110 40 S 170 90, 190 20"/>

@@ -52,7 +52,7 @@
         </div>
     </nav>
 
-    <main class="page">
+    <main class="page page-wide">
         <header class="page-header">
             <h1>Work</h1>
             <p class="page-lede">State estimation and LiDAR odometry for legged robots, and five seasons of electronics, firmware and ROS 2 for competition robots. Available: internship from Feb 2027, open to relocate.</p>
@@ -65,12 +65,19 @@
 
         <section class="page-section" aria-labelledby="featured">
             <h2 id="featured">Featured</h2>
-            <div class="card-grid">
-                <article class="card">
+            <div class="card-grid featured-grid">
+                <article class="card card-lead">
                     <p class="card-meta">2026 · Open source · C++, Python, ROS 2 Jazzy, GTSAM</p>
                     <h3><a href="https://github.com/Avnish2105/stride-lo">STRIDE: LiDAR odometry for legged robots</a></h3>
                     <p>Tracks a walking robot's motion from a Livox Mid-360 3D LiDAR and flags its own bad estimates: continuous-time deskew, coarse-to-fine GICP, degeneracy handling, and NEES-checked covariance sent to a GTSAM factor graph. Its output carries no IMU information, so the robot's estimator can fuse its own IMU and leg odometry without double counting.</p>
-                    <p>On 31 real ANYmal D recordings (ETH GrandTour) against FAST-LIO2: 0 divergences vs 4, about half the short-term drift (5.8 vs 11.3 mm over 0.1 s) and 0 false accepts. FAST-LIO2 is still slightly better over whole runs (STRIDE's error is 1.06× FAST-LIO2's). Runs at about 10 ms per scan on 2 laptop CPU threads, with a synthetic fault-injection suite and sanitizer builds in CI.</p>
+                    <p class="card-note">On 31 real ANYmal D recordings (ETH GrandTour), against FAST-LIO2:</p>
+                    <ul class="result-stats">
+                        <li><b>0 vs 4</b><span>divergences</span></li>
+                        <li><b>5.8 vs 11.3 mm</b><span>drift over 0.1 s, about half</span></li>
+                        <li><b>0</b><span>false accepts</span></li>
+                        <li><b>~10 ms</b><span>per scan, 2 laptop CPU threads</span></li>
+                    </ul>
+                    <p class="card-note">FAST-LIO2 is still slightly better over whole runs (STRIDE's error is 1.06× FAST-LIO2's). A synthetic fault-injection suite and sanitizer builds run in CI.</p>
                     <a href="https://github.com/Avnish2105/stride-lo" class="card-link">View on GitHub</a>
                 </article>
                 <article class="card">
@@ -119,17 +126,32 @@
         <section class="page-section" aria-labelledby="skills">
             <h2 id="skills">Skills</h2>
             <dl class="skill-groups">
-                <div>
+                <div class="skill-core">
                     <dt>Core strengths</dt>
                     <dd>State estimation (factor graphs with GTSAM, EKF, LiDAR odometry, LiDAR-IMU and leg odometry fusion), C++17 / C / Python, ROS 2 and ros2_control, embedded firmware (STM32, ESP32), PCB design (Altium Designer), motor control (ODrive, VESC)</dd>
                 </div>
+            </dl>
+            <h3 class="list-heading">Also familiar with</h3>
+            <dl class="skill-groups">
                 <div>
-                    <dt>Also familiar with</dt>
-                    <dd><em>Estimation &amp; navigation:</em> visual SLAM (cuVSLAM), point clouds, PID, Pure Pursuit.
-                        <em>Robotics software:</em> Linux, Git, CMake, Docker, Gazebo, OCS2 MPC (simulation), Isaac Lab reinforcement learning (PPO locomotion policy for ANYmal C, simulation).
-                        <em>Embedded &amp; electronics:</em> TM4C, CAN, I2C, SPI, UART, Autodesk EAGLE, embedded debugging, battery management.
-                        <em>Sensors:</em> Livox Mid-360 LiDAR, VectorNav IMUs, GPS, SICK, Baumer, ifm, rotary encoders.
-                        <em>CAD / fabrication:</em> SolidWorks, 3D printing, laser cutting, milling, turning.</dd>
+                    <dt>Estimation &amp; navigation</dt>
+                    <dd>Visual SLAM (cuVSLAM), point clouds, PID, Pure Pursuit</dd>
+                </div>
+                <div>
+                    <dt>Robotics software</dt>
+                    <dd>Linux, Git, CMake, Docker, Gazebo, OCS2 MPC (simulation), Isaac Lab reinforcement learning (PPO locomotion policy for ANYmal C, simulation)</dd>
+                </div>
+                <div>
+                    <dt>Embedded &amp; electronics</dt>
+                    <dd>TM4C, CAN, I2C, SPI, UART, Autodesk EAGLE, embedded debugging, battery management</dd>
+                </div>
+                <div>
+                    <dt>Sensors</dt>
+                    <dd>Livox Mid-360 LiDAR, VectorNav IMUs, GPS, SICK, Baumer, ifm, rotary encoders</dd>
+                </div>
+                <div>
+                    <dt>CAD / fabrication</dt>
+                    <dd>SolidWorks, 3D printing, laser cutting, milling, turning</dd>
                 </div>
             </dl>
         </section>
@@ -139,11 +161,11 @@
             <ul class="item-list">
                 <li><strong>Intern, Quadruped Robot State Estimation, DRDO</strong>: August 2026 to February 2027</li>
                 <li><strong>Vice-Captain, MIT WPU-Tech Team</strong>: 2026, led a 15-member ABU/DD Robocon team</li>
-                <li><strong>Technical mentor, MIT WPU-Tech Team</strong>: ~20 recruits across electronics, mechanical and software, 2023 to present</li>
                 <li><strong>Mechanical design &amp; manufacturing, MIT WPU-Tech Team</strong>: 2026, SolidWorks mechanisms from CAD to fabricated parts</li>
                 <li><strong>Programming &amp; robotics software, MIT WPU-Tech Team</strong>: 2024 onward, embedded libraries and ROS 2</li>
-                <li><strong>Electrical &amp; embedded subsystem lead, MIT WPU-Tech Team</strong>: 2022 to 2026, from schematic to firmware to on-robot integration</li>
                 <li><strong>Electronics + Control, MIT WPU-Tech Team</strong>: 2023 onward</li>
+                <li><strong>Technical mentor, MIT WPU-Tech Team</strong>: ~20 recruits across electronics, mechanical and software, 2023 to present</li>
+                <li><strong>Electrical &amp; embedded subsystem lead, MIT WPU-Tech Team</strong>: 2022 to 2026, from schematic to firmware to on-robot integration</li>
                 <li><strong>Electronics, MIT WPU-Tech Team</strong>: 2022</li>
             </ul>
         </section>
@@ -155,6 +177,14 @@
     </main>
 
     <footer>
+        <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="writing/index.html">Writing</a></li>
+            <li><a href="treks.html">Treks</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="feed.xml">RSS</a></li>
+        </ul>
         <p>&copy; 2026 Avnish Deshmukh · Robotics engineer, Pune, India.</p>
     </footer>
 </body>

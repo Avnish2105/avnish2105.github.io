@@ -297,8 +297,9 @@
 .robot-hint {
   position: absolute;
   z-index: 2;
-  bottom: 3.2rem;
-  left: 58%;
+  bottom: 7.4rem;
+  right: 2.5rem;
+  text-align: right;
   font: 400 0.75rem/1 var(--mono);
   letter-spacing: 0.06em;
   color: var(--text-light);
@@ -578,7 +579,7 @@
 .portrait figcaption {
   margin-top: 0.75rem;
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light);
@@ -652,6 +653,21 @@
   overflow: visible;
 }
 
+/* Large card: the path art fills the space above the link */
+.work-card-lg .work-art {
+  order: 1;
+  margin-top: auto;
+}
+
+.work-card-lg .work-more {
+  order: 2;
+  margin-top: 0.75rem;
+}
+
+.work-card .result-stats {
+  margin-top: 0.25rem;
+}
+
 .wa-path { fill: none; stroke: rgba(96, 165, 250, 0.45); stroke-width: 1.5; stroke-dasharray: 4 5; }
 .wa-node { fill: var(--surface-2); stroke: var(--primary-text); stroke-width: 1.5; }
 .wa-goal { fill: none; stroke: var(--accent); stroke-width: 2; }
@@ -682,8 +698,13 @@
 .core-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
+}
+
+/* the lead strength spans two cells so 7 items fill 2 rows of 4 (or 4 rows of 2) */
+.core-list li:first-child {
+  grid-column: span 2;
 }
 
 .core-list li {
@@ -1144,8 +1165,21 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  /* 5 hobbies: 3 on the first row, 2 wider ones on the second */
   .hobbies-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .hobby-card {
+    grid-column: span 2;
+  }
+
+  .hobby-card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .core-list {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .stats-grid {
@@ -1176,7 +1210,8 @@
     order: 2;
     position: relative;
     inset: auto;
-    height: 380px;
+    /* taller on tablets: the robot's size follows the stage height */
+    height: clamp(380px, 62vw, 520px);
     margin-top: 0.5rem;
   }
 
@@ -1198,8 +1233,7 @@
 
   .hud-tl {
     top: 0.75rem;
-    left: 1.25rem;
-    right: auto;
+    right: 1.25rem;
   }
 
   .hud-br {
@@ -1210,7 +1244,9 @@
 
   .robot-hint {
     left: 1.25rem;
+    right: auto;
     bottom: 0.75rem;
+    text-align: left;
   }
 
   .robot-bubble {
@@ -1234,17 +1270,22 @@
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 200px;
+    gap: 2rem;
+    align-items: start;
   }
 
   .portrait {
-    justify-self: start;
-    max-width: 280px;
+    justify-self: end;
+    max-width: 200px;
   }
 
   .work-grid {
     grid-template-columns: 1fr;
+  }
+
+  .work-art {
+    display: none;
   }
 
   .work-card-lg {
@@ -1287,6 +1328,33 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  .hobby-card,
+  .hobby-card:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .hobby-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .core-list {
+    grid-template-columns: 1fr;
+  }
+
+  .core-list li:first-child {
+    grid-column: auto;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .portrait {
+    justify-self: start;
+    max-width: 260px;
+  }
+
   .hud-br {
     display: none;
   }
@@ -1323,6 +1391,10 @@
 @media (max-width: 400px) {
   .hobbies-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hobby-card:last-child {
+    grid-column: auto;
   }
 
   .hero-stage {

@@ -120,10 +120,10 @@ Don't commit or push unless asked.
 
 - **File names:** lowercase, hyphen-separated, no spaces (`robocon-2024-team.jpg`). Posts: `yyyy-mm-dd-slug.html`.
 - **Paths:** relative to the page for local assets, root-relative only in `site.webmanifest`. Absolute URLs only in meta tags (`og:image`, canonical, sitemap, feed).
-- **Styling:** shared design tokens are CSS variables in `styles.css` (`--background`, `--surface`, `--surface-2`, `--border`, `--heading`, `--text`, `--text-light`, `--primary` for fills, `--primary-text` for text/links on dark, `--accent`). Reuse them, don't hard-code colors. Dark theme only (`color-scheme: dark`). Content pages use `.page`, `.page-header`, `.page-section`, `.card-grid`/`.card`, `.item-list`, `.facts`. Page-specific CSS goes in its own file in `assets/css/`, not inline.
+- **Styling:** shared design tokens are CSS variables in `styles.css` (`--background`, `--surface`, `--surface-2`, `--border`, `--heading`, `--text`, `--text-light`, `--primary` for fills, `--primary-text` for text/links on dark, `--accent`). Reuse them, don't hard-code colors. Dark theme only (`color-scheme: dark`). Content pages use `.page` (add `.page-wide` for grid-heavy pages like Work; prose keeps an 860px measure), `.page-header`, `.page-section`, `.card-grid`/`.card` (`.featured-grid` + `.card-lead` for a full-width lead card over three), `.result-stats` (key figures as tiles), `.item-list`, `.skill-groups` (label/value rows), `.facts`, `.empty-state`. Every page has the same footer with `.footer-links`; the body is a flex column so the footer sits at the bottom of short pages. Page-specific CSS goes in its own file in `assets/css/`, not inline.
 - **Scripts:** no inline `<script>` blocks; JS goes in `assets/js/` and loads with `defer`. Analytics is `assets/js/analytics.js` on every page. `robot.js` is the one `type="module"` script. Exception: the JSON-LD `application/ld+json` data block on the home page.
 - **Images:** max 1600px wide, under 300 KB each, WebP preferred. Every `<img>` needs a meaningful `alt`. (Conversion is done outside the repo; Python stdlib can't encode WebP.)
-- **Accessibility:** semantic HTML, keyboard-reachable controls, visible focus (`:focus-visible` outline), sufficient contrast on the dark theme. Animations respect `prefers-reduced-motion` (the 3D robot is replaced by the static SVG, no reveals/count-up, the logo strip becomes a static grid). The skills are listed as text, so the logo strip is decorative (`alt=""`, `aria-hidden`). The "Ping the robot" button gives keyboard users the joke. TODO: gallery lightbox items aren't keyboard-reachable.
+- **Accessibility:** semantic HTML, keyboard-reachable controls, visible focus (`:focus-visible` outline), sufficient contrast on the dark theme. Animations respect `prefers-reduced-motion` (the 3D robot is replaced by the static SVG, no reveals/count-up, the logo strip becomes a static grid). The skills are listed as text, so the logo strip is decorative (`alt=""`, `aria-hidden`). The "Ping the robot" button gives keyboard users the joke. Gallery tiles are `<button>`s that open a native `<dialog>` lightbox.
 - **Responsive:** works from ~360px phone width up to wide desktop.
 - **New page checklist:** link `styles.css`, `charset` + `viewport` meta, title + description + Open Graph tags, favicon links, analytics script, nav entry on every page, entry in `sitemap.xml`.
 - **Page titles:** include "Avnish Deshmukh" so the name ranks.
@@ -254,7 +254,7 @@ Public PDF: `site/assets/docs/avnish-deshmukh-resume.pdf`, linked from the nav (
 - [x] Mailto contact button
 - [x] Home redesign: 3D quadruped hero (Three.js), new visual system shared via styles.css
 - [x] Reduced-motion handling for the robot, reveals and marquee
-- [ ] Optimise gallery photos (WebP, 1600px max, under 300 KB). Currently ~66 MB, 7–8 MB per photo
+- [x] Optimise gallery photos (WebP, 1600px max, under 300 KB). Two unused originals remain in `assets/images/gallery/` (`robocon-tyagraj-stadium-outside.jpg`, 5.4 MB, and `mtt-logo.png`)
 - [x] Dark mode only
 - [x] Skills listed as text; logo strip made decorative (no alt text needed)
 - [ ] Fill in the AGV case study, Robocon media, treks and the first essay
