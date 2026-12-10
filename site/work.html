@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#070b14">
     <title>Work - Avnish Deshmukh</title>
-    <meta name="description" content="Projects, skills and experience of Avnish Deshmukh: robotics electronics, embedded firmware, ROS 2 and competition robots with the MIT WPU-Tech Team.">
+    <meta name="description" content="Projects, skills and experience of Avnish Deshmukh: STRIDE LiDAR odometry, GPS-denied state estimation at DRDO, embedded firmware, ROS 2 and competition robots with the MIT WPU-Tech Team.">
     <meta name="author" content="Avnish Deshmukh">
     <link rel="canonical" href="https://avnish2105.github.io/work.html">
 
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://avnish2105.github.io/work.html">
     <meta property="og:title" content="Work - Avnish Deshmukh">
-    <meta property="og:description" content="Projects, skills and experience of Avnish Deshmukh: robotics electronics, embedded firmware, ROS 2 and competition robots with the MIT WPU-Tech Team.">
+    <meta property="og:description" content="Projects, skills and experience of Avnish Deshmukh: STRIDE LiDAR odometry, GPS-denied state estimation at DRDO, embedded firmware, ROS 2 and competition robots with the MIT WPU-Tech Team.">
     <meta property="og:image" content="https://avnish2105.github.io/assets/images/og-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -55,7 +55,7 @@
     <main class="page">
         <header class="page-header">
             <h1>Work</h1>
-            <p class="page-lede">Electronics, firmware, ROS 2 and mechanisms for competition robots, plus the projects around them. Available for full-time roles from mid-2027.</p>
+            <p class="page-lede">State estimation and LiDAR odometry for legged robots, and five seasons of electronics, firmware and ROS 2 for competition robots. Available: internship from Feb 2027, open to relocate.</p>
             <div class="hero-buttons">
                 <a href="mailto:avnishd2105@gmail.com" class="primary-button">Email me</a>
                 <a href="https://github.com/avnish2105" class="secondary-button">GitHub</a>
@@ -67,21 +67,28 @@
             <h2 id="featured">Featured</h2>
             <div class="card-grid">
                 <article class="card">
-                    <p class="card-meta">2026–27 · In development</p>
-                    <h3><a href="projects/autonomous-campus-guide-agv.html">Autonomous College Guide AGV</a></h3>
-                    <p>Final-year capstone: an autonomous guided vehicle that guides a user through the MIT-WPU campus on its own.</p>
+                    <p class="card-meta">2026 · Open source · C++, Python, ROS 2 Jazzy, GTSAM</p>
+                    <h3><a href="https://github.com/Avnish2105/stride-lo">STRIDE: LiDAR odometry for legged robots</a></h3>
+                    <p>Tracks a walking robot's motion from a Livox Mid-360 3D LiDAR and flags its own bad estimates: continuous-time deskew, coarse-to-fine GICP, degeneracy handling, and NEES-checked covariance sent to a GTSAM factor graph. Its output carries no IMU information, so the robot's estimator can fuse its own IMU and leg odometry without double counting.</p>
+                    <p>On 31 real ANYmal D recordings (ETH GrandTour) against FAST-LIO2: 0 divergences vs 4, about half the short-term drift (5.8 vs 11.3 mm over 0.1 s) and 0 false accepts. FAST-LIO2 is still slightly better over whole runs (STRIDE's error is 1.06× FAST-LIO2's). Runs at about 10 ms per scan on 2 laptop CPU threads, with a synthetic fault-injection suite and sanitizer builds in CI.</p>
+                    <a href="https://github.com/Avnish2105/stride-lo" class="card-link">View on GitHub</a>
+                </article>
+                <article class="card">
+                    <p class="card-meta">Aug 2026 – Feb 2027 · DRDO</p>
+                    <h3>Intern, Quadruped Robot State Estimation</h3>
+                    <p>GPS-denied state estimation for a quadruped robot. I built STRIDE as the project's LiDAR odometry front end and also integrated NVIDIA cuVSLAM (camera SLAM). Other details are confidential.</p>
+                </article>
+                <article class="card">
+                    <p class="card-meta">2026–27 · Final-year capstone · Electronics &amp; control lead</p>
+                    <h3><a href="projects/autonomous-campus-guide-agv.html">Autonomous Campus Guide Robot (AGV)</a></h3>
+                    <p>Navigates the MIT-WPU campus fully autonomously. An EKF fuses GPS with dead reckoning, a single-point LiDAR corrects lane position and ToF imagers handle obstacles, all on an STM32 over CAN. The complete robot cost INR 60,000.</p>
                     <a href="projects/autonomous-campus-guide-agv.html" class="card-link">Read more</a>
                 </article>
                 <article class="card">
                     <p class="card-meta">2022–2026 · MIT WPU-Tech Team</p>
                     <h3><a href="projects/dd-robocon.html">DD Robocon</a></h3>
-                    <p>Electronics and embedded subsystems across five seasons: 10+ custom PCBs and STM32 control systems running ~10 actuators and ~15 sensors. All India Rank 2 in 2023 and 2026, Rank 3 in 2022 and 2024.</p>
+                    <p>Owned the electrical and embedded subsystem for five national seasons: 10+ custom PCBs, STM32 control over CAN for ~10 actuators and ~15 sensors. All India Rank 2 in 2023 and 2026, Rank 3 in 2022 and 2024; in 2025, the only robot in India that could jump and dunk.</p>
                     <a href="projects/dd-robocon.html" class="card-link">Read more</a>
-                </article>
-                <article class="card">
-                    <p class="card-meta">2026 – February 2027 · DRDO</p>
-                    <h3>Research Intern, Quadruped Robotics</h3>
-                    <p>State estimation for a legged robot operating in GPS-denied settings.</p>
                 </article>
             </div>
         </section>
@@ -114,13 +121,14 @@
             <dl class="skill-groups">
                 <div>
                     <dt>Core strengths</dt>
-                    <dd>PCB design (Altium Designer), embedded firmware (STM32, ESP32), C / C++, ROS 2 and ros2_control, motor control (ODrive, VESC, motor drivers), Python</dd>
+                    <dd>State estimation (factor graphs with GTSAM, EKF, LiDAR odometry, LiDAR-IMU and leg odometry fusion), C++17 / C / Python, ROS 2 and ros2_control, embedded firmware (STM32, ESP32), PCB design (Altium Designer), motor control (ODrive, VESC)</dd>
                 </div>
                 <div>
                     <dt>Also familiar with</dt>
-                    <dd><em>Electronics:</em> Autodesk EAGLE, embedded debugging, battery management.
-                        <em>Robotics software:</em> Docker, Gazebo, Isaac Sim, Pure Pursuit navigation, Git / GitHub.
-                        <em>Sensors:</em> VectorNav IMUs, GPS, SICK, Baumer, ifm, rotary encoders.
+                    <dd><em>Estimation &amp; navigation:</em> visual SLAM (cuVSLAM), point clouds, PID, Pure Pursuit.
+                        <em>Robotics software:</em> Linux, Git, CMake, Docker, Gazebo, OCS2 MPC (simulation), Isaac Lab reinforcement learning (PPO locomotion policy for ANYmal C, simulation).
+                        <em>Embedded &amp; electronics:</em> TM4C, CAN, I2C, SPI, UART, Autodesk EAGLE, embedded debugging, battery management.
+                        <em>Sensors:</em> Livox Mid-360 LiDAR, VectorNav IMUs, GPS, SICK, Baumer, ifm, rotary encoders.
                         <em>CAD / fabrication:</em> SolidWorks, 3D printing, laser cutting, milling, turning.</dd>
                 </div>
             </dl>
@@ -129,11 +137,12 @@
         <section class="page-section" aria-labelledby="experience">
             <h2 id="experience">Experience &amp; leadership</h2>
             <ul class="item-list">
-                <li><strong>Research Intern, Quadruped Robotics, DRDO</strong>: 2026 to 10 February 2027</li>
+                <li><strong>Intern, Quadruped Robot State Estimation, DRDO</strong>: August 2026 to February 2027</li>
                 <li><strong>Vice-Captain, MIT WPU-Tech Team</strong>: 2026, led a 15-member ABU/DD Robocon team</li>
                 <li><strong>Technical mentor, MIT WPU-Tech Team</strong>: ~20 recruits across electronics, mechanical and software, 2023 to present</li>
                 <li><strong>Mechanical design &amp; manufacturing, MIT WPU-Tech Team</strong>: 2026, SolidWorks mechanisms from CAD to fabricated parts</li>
                 <li><strong>Programming &amp; robotics software, MIT WPU-Tech Team</strong>: 2024 onward, embedded libraries and ROS 2</li>
+                <li><strong>Electrical &amp; embedded subsystem lead, MIT WPU-Tech Team</strong>: 2022 to 2026, from schematic to firmware to on-robot integration</li>
                 <li><strong>Electronics + Control, MIT WPU-Tech Team</strong>: 2023 onward</li>
                 <li><strong>Electronics, MIT WPU-Tech Team</strong>: 2022</li>
             </ul>
@@ -141,7 +150,7 @@
 
         <section class="page-section" aria-labelledby="education">
             <h2 id="education">Education</h2>
-            <p>Integrated B.Tech (Diploma + B.Tech) in Electronics &amp; Communication Engineering (AI &amp; ML), MIT World Peace University, Pune. 2022–2027.</p>
+            <p>Integrated B.Tech (Diploma + B.Tech) in Electronics &amp; Communication Engineering (AI &amp; ML), MIT World Peace University, Pune. 2022–2027. Current CGPA 7.36/10.</p>
         </section>
     </main>
 

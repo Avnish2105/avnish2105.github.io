@@ -611,7 +611,7 @@
 }
 
 .work-card-lg {
-  grid-row: span 2;
+  grid-row: span 3;
   min-height: 360px;
 }
 
